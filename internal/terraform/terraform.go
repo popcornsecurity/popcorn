@@ -324,7 +324,7 @@ jobs:
           go-version: "1.27.5"
           cache: false
       - name: Install Popcorn
-        run: go install github.com/yoavTaieb/popcorn/cmd/popcorn@v0.2.1
+        run: go install github.com/yoavTaieb/popcorn/cmd/popcorn@v0.2.2
       - name: Validate active waivers & fail on unpruned expired waivers
         run: popcorn waivers validate --strict
       - name: Verify deterministic Terraform output matches compiled guardrails

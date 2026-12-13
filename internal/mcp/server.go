@@ -22,7 +22,7 @@ import (
 	popcornkernels "github.com/yoavTaieb/popcorn/popcorn-kernels"
 )
 
-const ServerVersion = "0.2.1"
+const ServerVersion = "0.2.2"
 
 // Server serves the local Popcorn Model Context Protocol (MCP) over stdio (JSON-RPC 2.0).
 type Server struct {

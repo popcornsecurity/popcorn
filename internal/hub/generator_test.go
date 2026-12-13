@@ -61,7 +61,7 @@ func TestGenerateStaticHub(t *testing.T) {
 func TestHubSourceLinks(t *testing.T) {
 	dir := t.TempDir()
 	repo := "https://github.com/yoavTaieb/popcorn"
-	if _, err := hub.Generate(hub.Options{OutDir: dir, RepoURL: repo, RepoRef: "v0.2.1"}); err != nil {
+	if _, err := hub.Generate(hub.Options{OutDir: dir, RepoURL: repo, RepoRef: "v0.2.2"}); err != nil {
 		t.Fatal(err)
 	}
 	for page, path := range map[string]string{
@@ -77,7 +77,7 @@ func TestHubSourceLinks(t *testing.T) {
 		}
 		url := repo
 		if path != "" {
-			url += "/blob/v0.2.1/" + path
+			url += "/blob/v0.2.2/" + path
 		}
 		if !strings.Contains(string(data), `href="`+url+`"`) {
 			t.Errorf("%s missing link to %s", page, url)
