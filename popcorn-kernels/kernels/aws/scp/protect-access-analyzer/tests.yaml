@@ -1,0 +1,37 @@
+cases:
+  - name: delete_analyzer_us_east_1_matches
+    expect_match: true
+    event:
+      eventSource: access-analyzer.amazonaws.com
+      eventName: DeleteAnalyzer
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: delete_analyzer_us_west_2_matches
+    expect_match: true
+    event:
+      eventSource: access-analyzer.amazonaws.com
+      eventName: DeleteAnalyzer
+      awsRegion: us-west-2
+      recipientAccountId: "444455556666"
+  - name: create_analyzer_ignored
+    expect_match: false
+    event:
+      eventSource: access-analyzer.amazonaws.com
+      eventName: CreateAnalyzer
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: list_analyzers_ignored
+    expect_match: false
+    event:
+      eventSource: access-analyzer.amazonaws.com
+      eventName: ListAnalyzers
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: pre_denied_delete_analyzer_ignored
+    expect_match: false
+    event:
+      eventSource: access-analyzer.amazonaws.com
+      eventName: DeleteAnalyzer
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      errorCode: AccessDeniedException

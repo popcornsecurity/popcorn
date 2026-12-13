@@ -1,0 +1,41 @@
+parameters:
+  allowed_regions:
+    - us-east-1
+    - us-west-2
+cases:
+  - name: ec2_launch_in_unapproved_eu_central_1_matches
+    expect_match: true
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: RunInstances
+      awsRegion: eu-central-1
+      recipientAccountId: "111122223333"
+  - name: rds_create_in_unapproved_ap_southeast_1_matches
+    expect_match: true
+    event:
+      eventSource: rds.amazonaws.com
+      eventName: CreateDBInstance
+      awsRegion: ap-southeast-1
+      recipientAccountId: "111122223333"
+  - name: ec2_launch_in_approved_us_east_1_safe
+    expect_match: false
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: RunInstances
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: global_iam_call_in_other_region_exempt
+    expect_match: false
+    event:
+      eventSource: iam.amazonaws.com
+      eventName: ListRoles
+      awsRegion: eu-west-1
+      recipientAccountId: "111122223333"
+  - name: pre_denied_ec2_in_unapproved_region_ignored
+    expect_match: false
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: RunInstances
+      awsRegion: eu-central-1
+      recipientAccountId: "111122223333"
+      errorCode: Client.UnauthorizedOperation

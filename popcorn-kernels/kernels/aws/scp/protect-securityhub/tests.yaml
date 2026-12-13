@@ -1,0 +1,37 @@
+cases:
+  - name: disable_security_hub_matches
+    expect_match: true
+    event:
+      eventSource: securityhub.amazonaws.com
+      eventName: DisableSecurityHub
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: disassociate_admin_matches
+    expect_match: true
+    event:
+      eventSource: securityhub.amazonaws.com
+      eventName: DisassociateFromAdministratorAccount
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: get_findings_ignored
+    expect_match: false
+    event:
+      eventSource: securityhub.amazonaws.com
+      eventName: GetFindings
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: enable_security_hub_ignored
+    expect_match: false
+    event:
+      eventSource: securityhub.amazonaws.com
+      eventName: EnableSecurityHub
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: pre_denied_disable_security_hub_ignored
+    expect_match: false
+    event:
+      eventSource: securityhub.amazonaws.com
+      eventName: DisableSecurityHub
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      errorCode: AccessDeniedException

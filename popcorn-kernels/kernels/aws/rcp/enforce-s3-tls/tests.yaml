@@ -1,0 +1,52 @@
+cases:
+  - name: s3_get_object_without_tls_matches
+    expect_match: true
+    event:
+      eventSource: s3.amazonaws.com
+      eventName: GetObject
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      userIdentity:
+        type: AssumedRole
+        arn: arn:aws:sts::111122223333:assumed-role/LegacyCollector/job
+  - name: s3_put_object_without_tls_matches
+    expect_match: true
+    event:
+      eventSource: s3.amazonaws.com
+      eventName: PutObject
+      awsRegion: us-west-2
+      recipientAccountId: "111122223333"
+      userIdentity:
+        type: IAMUser
+        arn: arn:aws:iam::111122223333:user/legacy-appliance
+  - name: s3_get_object_with_tlsv1_3_safe
+    expect_match: false
+    event:
+      eventSource: s3.amazonaws.com
+      eventName: GetObject
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      userIdentity:
+        type: AssumedRole
+      tlsDetails:
+        tlsVersion: TLSv1.3
+  - name: aws_service_principal_exempt
+    expect_match: false
+    event:
+      eventSource: s3.amazonaws.com
+      eventName: PutObject
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      userIdentity:
+        type: AWSService
+        invokedBy: cloudtrail.amazonaws.com
+  - name: pre_denied_non_tls_ignored
+    expect_match: false
+    event:
+      eventSource: s3.amazonaws.com
+      eventName: GetObject
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      errorCode: AccessDenied
+      userIdentity:
+        type: AssumedRole

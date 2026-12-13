@@ -1,0 +1,37 @@
+cases:
+  - name: stop_logging_matches
+    expect_match: true
+    event:
+      eventSource: cloudtrail.amazonaws.com
+      eventName: StopLogging
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: delete_trail_matches
+    expect_match: true
+    event:
+      eventSource: cloudtrail.amazonaws.com
+      eventName: DeleteTrail
+      awsRegion: us-west-2
+      recipientAccountId: "111122223333"
+  - name: describe_trails_ignored
+    expect_match: false
+    event:
+      eventSource: cloudtrail.amazonaws.com
+      eventName: DescribeTrails
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: get_trail_status_ignored
+    expect_match: false
+    event:
+      eventSource: cloudtrail.amazonaws.com
+      eventName: GetTrailStatus
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: pre_denied_stop_logging_ignored
+    expect_match: false
+    event:
+      eventSource: cloudtrail.amazonaws.com
+      eventName: StopLogging
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      errorCode: AccessDeniedException

@@ -1,0 +1,11 @@
+schema_version: 1
+id: aws-rcp-preview
+title: AWS Resource Control Policy (RCP) Preview
+description: Data-perimeter and encrypted-transport Resource Control Policies for S3, KMS, and SQS.
+order: 6
+recommended_stage: sandbox
+kernels:
+  - aws/enforce-s3-tls
+  - aws/sqs-enforce-tls
+  - aws/s3-org-perimeter
+  - aws/kms-org-perimeter

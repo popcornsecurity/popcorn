@@ -1,0 +1,32 @@
+schema_version: 1
+id: aws-top-25
+title: The AWS Top 25 Kernels
+description: Twenty-five service control guardrails covering identity, logging, compute, networks, data and organization membership.
+order: 5
+recommended_stage: sandbox
+kernels:
+  - aws/block-root-access-keys
+  - aws/block-root-api-usage
+  - aws/block-leave-organization
+  - aws/block-iam-user-access-keys
+  - aws/protect-cloudtrail
+  - aws/protect-guardduty
+  - aws/protect-securityhub
+  - aws/protect-aws-config
+  - aws/protect-access-analyzer
+  - aws/protect-cloudwatch-log-retention
+  - aws/restrict-regions
+  - aws/block-default-vpc-creation
+  - aws/block-internet-gateway-creation
+  - aws/block-vpc-flow-logs-deletion
+  - aws/enforce-ec2-imdsv2
+  - aws/block-ec2-imdsv1-downgrade
+  - aws/block-public-ebs-snapshots
+  - aws/block-unencrypted-ebs-volumes
+  - aws/block-public-ami-sharing
+  - aws/block-s3-public-access-block-disable
+  - aws/block-public-s3-acls
+  - aws/block-public-rds-instances
+  - aws/block-public-rds-snapshots
+  - aws/block-unencrypted-rds-snapshots
+  - aws/block-kms-key-deletion-and-disable

@@ -1,0 +1,37 @@
+cases:
+  - name: delete_detector_matches
+    expect_match: true
+    event:
+      eventSource: guardduty.amazonaws.com
+      eventName: DeleteDetector
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: stop_monitoring_members_matches
+    expect_match: true
+    event:
+      eventSource: guardduty.amazonaws.com
+      eventName: StopMonitoringMembers
+      awsRegion: us-west-2
+      recipientAccountId: "111122223333"
+  - name: list_detectors_ignored
+    expect_match: false
+    event:
+      eventSource: guardduty.amazonaws.com
+      eventName: ListDetectors
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: get_findings_ignored
+    expect_match: false
+    event:
+      eventSource: guardduty.amazonaws.com
+      eventName: GetFindings
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: pre_denied_delete_detector_ignored
+    expect_match: false
+    event:
+      eventSource: guardduty.amazonaws.com
+      eventName: DeleteDetector
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      errorCode: AccessDeniedException

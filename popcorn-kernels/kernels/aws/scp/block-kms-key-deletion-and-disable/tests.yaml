@@ -1,0 +1,45 @@
+cases:
+  - name: disable_key_matches
+    expect_match: true
+    event:
+      eventSource: kms.amazonaws.com
+      eventName: DisableKey
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      requestParameters:
+        keyId: 1234abcd-12ab-34cd-56ef-1234567890ab
+  - name: schedule_key_deletion_7_days_matches
+    expect_match: true
+    event:
+      eventSource: kms.amazonaws.com
+      eventName: ScheduleKeyDeletion
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      requestParameters:
+        keyId: 1234abcd-12ab-34cd-56ef-1234567890ab
+        pendingWindowInDays: 7
+  - name: schedule_key_deletion_30_days_safe
+    expect_match: false
+    event:
+      eventSource: kms.amazonaws.com
+      eventName: ScheduleKeyDeletion
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      requestParameters:
+        keyId: 1234abcd-12ab-34cd-56ef-1234567890ab
+        pendingWindowInDays: 30
+  - name: enable_key_safe
+    expect_match: false
+    event:
+      eventSource: kms.amazonaws.com
+      eventName: EnableKey
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: pre_denied_disable_key_ignored
+    expect_match: false
+    event:
+      eventSource: kms.amazonaws.com
+      eventName: DisableKey
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      errorCode: AccessDeniedException

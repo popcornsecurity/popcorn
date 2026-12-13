@@ -1,0 +1,37 @@
+cases:
+  - name: stop_configuration_recorder_matches
+    expect_match: true
+    event:
+      eventSource: config.amazonaws.com
+      eventName: StopConfigurationRecorder
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: delete_delivery_channel_matches
+    expect_match: true
+    event:
+      eventSource: config.amazonaws.com
+      eventName: DeleteDeliveryChannel
+      awsRegion: us-west-2
+      recipientAccountId: "111122223333"
+  - name: start_configuration_recorder_ignored
+    expect_match: false
+    event:
+      eventSource: config.amazonaws.com
+      eventName: StartConfigurationRecorder
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: describe_configuration_recorders_ignored
+    expect_match: false
+    event:
+      eventSource: config.amazonaws.com
+      eventName: DescribeConfigurationRecorders
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: pre_denied_stop_recorder_ignored
+    expect_match: false
+    event:
+      eventSource: config.amazonaws.com
+      eventName: StopConfigurationRecorder
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      errorCode: AccessDeniedException

@@ -1,0 +1,10 @@
+schema_version: 1
+id: region-and-compute
+title: Region & Compute Hardening
+description: Enforces approved AWS Regions, blocks default VPC recreation, and requires IMDSv2 on EC2 instance launches.
+order: 3
+recommended_stage: sandbox
+kernels:
+  - aws/restrict-regions
+  - aws/block-default-vpc-creation
+  - aws/enforce-ec2-imdsv2

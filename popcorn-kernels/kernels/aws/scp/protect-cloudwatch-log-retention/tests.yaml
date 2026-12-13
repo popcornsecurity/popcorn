@@ -1,0 +1,48 @@
+cases:
+  - name: delete_cloudtrail_log_group_matches
+    expect_match: true
+    event:
+      eventSource: logs.amazonaws.com
+      eventName: DeleteLogGroup
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      requestParameters:
+        logGroupName: /aws/cloudtrail/org-audit
+  - name: delete_security_retention_policy_matches
+    expect_match: true
+    event:
+      eventSource: logs.amazonaws.com
+      eventName: DeleteRetentionPolicy
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      requestParameters:
+        logGroupName: /aws/security/guardduty-export
+  - name: delete_app_log_group_ignored
+    expect_match: false
+    event:
+      eventSource: logs.amazonaws.com
+      eventName: DeleteLogGroup
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      requestParameters:
+        logGroupName: /aws/lambda/ephemeral-dev-fn
+  - name: put_retention_policy_ignored
+    expect_match: false
+    event:
+      eventSource: logs.amazonaws.com
+      eventName: PutRetentionPolicy
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      requestParameters:
+        logGroupName: /aws/cloudtrail/org-audit
+        retentionInDays: 365
+  - name: pre_denied_delete_cloudtrail_log_group_ignored
+    expect_match: false
+    event:
+      eventSource: logs.amazonaws.com
+      eventName: DeleteLogGroup
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      errorCode: AccessDeniedException
+      requestParameters:
+        logGroupName: /aws/cloudtrail/org-audit

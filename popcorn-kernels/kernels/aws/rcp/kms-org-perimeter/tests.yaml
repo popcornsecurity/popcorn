@@ -1,0 +1,54 @@
+parameters:
+  org_id: o-demo123456
+cases:
+  - name: cross_account_kms_decrypt_matches
+    expect_match: true
+    event:
+      eventSource: kms.amazonaws.com
+      eventName: Decrypt
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      userIdentity:
+        type: AssumedRole
+        accountId: "987654321098"
+  - name: cross_account_kms_generate_data_key_matches
+    expect_match: true
+    event:
+      eventSource: kms.amazonaws.com
+      eventName: GenerateDataKey
+      awsRegion: us-west-2
+      recipientAccountId: "111122223333"
+      userIdentity:
+        type: AssumedRole
+        accountId: "987654321098"
+  - name: same_account_kms_decrypt_safe
+    expect_match: false
+    event:
+      eventSource: kms.amazonaws.com
+      eventName: Decrypt
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      userIdentity:
+        type: AssumedRole
+        accountId: "111122223333"
+  - name: kms_retire_grant_exempt_safe
+    expect_match: false
+    event:
+      eventSource: kms.amazonaws.com
+      eventName: RetireGrant
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      userIdentity:
+        type: AssumedRole
+        accountId: "987654321098"
+  - name: pre_denied_cross_account_kms_ignored
+    expect_match: false
+    event:
+      eventSource: kms.amazonaws.com
+      eventName: Decrypt
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      errorCode: AccessDeniedException
+      userIdentity:
+        type: AssumedRole
+        accountId: "987654321098"

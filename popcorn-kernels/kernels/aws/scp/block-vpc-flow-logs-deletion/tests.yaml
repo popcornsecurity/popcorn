@@ -1,0 +1,37 @@
+cases:
+  - name: delete_flow_logs_us_east_matches
+    expect_match: true
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: DeleteFlowLogs
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: delete_flow_logs_us_west_matches
+    expect_match: true
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: DeleteFlowLogs
+      awsRegion: us-west-2
+      recipientAccountId: "444455556666"
+  - name: create_flow_logs_ignored
+    expect_match: false
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: CreateFlowLogs
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: describe_flow_logs_ignored
+    expect_match: false
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: DescribeFlowLogs
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: pre_denied_delete_flow_logs_ignored
+    expect_match: false
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: DeleteFlowLogs
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      errorCode: Client.UnauthorizedOperation

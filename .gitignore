@@ -1,0 +1,42 @@
+# Local builds, test output and packages
+/popcorn
+/popcorn-hub
+/dist/
+*.test
+*.out
+__pycache__/
+*.pyc
+.DS_Store
+/.idea/
+/.vscode/
+
+# Local settings, credentials and keys
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+*.p12
+*.pfx
+/.claude/
+/.agents/
+/.codex/
+
+# Generated workspaces and potentially sensitive evidence
+/popcorn.yaml
+/waivers/
+/popcorn_guardrails/
+/demo/
+/coverage.json
+/AWSLogs/
+*.json.gz
+*.jsonl
+*.parquet
+*.duckdb*
+*.log
+.terraform/
+*.tfstate*
+*.tfvars
+*.tfvars.json
+*.tfplan

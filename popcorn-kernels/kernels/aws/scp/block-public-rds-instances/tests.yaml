@@ -1,0 +1,47 @@
+cases:
+  - name: create_public_rds_instance_matches
+    expect_match: true
+    event:
+      eventSource: rds.amazonaws.com
+      eventName: CreateDBInstance
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      requestParameters:
+        dBInstanceIdentifier: analytics-db
+        publiclyAccessible: true
+  - name: create_rds_omitting_publicly_accessible_matches_partial
+    expect_match: true
+    event:
+      eventSource: rds.amazonaws.com
+      eventName: CreateDBInstance
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      requestParameters:
+        dBInstanceIdentifier: default-subnet-db
+  - name: create_private_rds_instance_safe
+    expect_match: false
+    event:
+      eventSource: rds.amazonaws.com
+      eventName: CreateDBInstance
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      requestParameters:
+        dBInstanceIdentifier: private-db
+        publiclyAccessible: false
+  - name: describe_db_instances_safe
+    expect_match: false
+    event:
+      eventSource: rds.amazonaws.com
+      eventName: DescribeDBInstances
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: pre_denied_public_rds_ignored
+    expect_match: false
+    event:
+      eventSource: rds.amazonaws.com
+      eventName: CreateDBInstance
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      errorCode: AccessDenied
+      requestParameters:
+        publiclyAccessible: true

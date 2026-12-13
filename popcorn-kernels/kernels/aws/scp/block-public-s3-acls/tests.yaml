@@ -1,0 +1,50 @@
+cases:
+  - name: put_bucket_acl_public_read_matches
+    expect_match: true
+    event:
+      eventSource: s3.amazonaws.com
+      eventName: PutBucketAcl
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      requestParameters:
+        bucketName: marketing-assets
+        x-amz-acl: public-read
+  - name: create_bucket_authenticated_read_matches
+    expect_match: true
+    event:
+      eventSource: s3.amazonaws.com
+      eventName: CreateBucket
+      awsRegion: us-west-2
+      recipientAccountId: "111122223333"
+      requestParameters:
+        bucketName: shared-downloads
+        x-amz-acl: authenticated-read
+  - name: put_bucket_acl_private_safe
+    expect_match: false
+    event:
+      eventSource: s3.amazonaws.com
+      eventName: PutBucketAcl
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      requestParameters:
+        bucketName: internal-logs
+        x-amz-acl: private
+  - name: create_bucket_no_acl_safe
+    expect_match: false
+    event:
+      eventSource: s3.amazonaws.com
+      eventName: CreateBucket
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      requestParameters:
+        bucketName: private-data
+  - name: pre_denied_public_read_ignored
+    expect_match: false
+    event:
+      eventSource: s3.amazonaws.com
+      eventName: PutBucketAcl
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      errorCode: AccessDenied
+      requestParameters:
+        x-amz-acl: public-read

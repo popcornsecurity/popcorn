@@ -1,0 +1,52 @@
+cases:
+  - name: modify_metadata_to_optional_matches
+    expect_match: true
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: ModifyInstanceMetadataOptions
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      requestParameters:
+        instanceId: i-0123456789abcdef0
+        httpTokens: optional
+  - name: modify_metadata_to_optional_with_hop_limit_matches
+    expect_match: true
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: ModifyInstanceMetadataOptions
+      awsRegion: us-west-2
+      recipientAccountId: "111122223333"
+      requestParameters:
+        instanceId: i-0999999999abcdef0
+        httpTokens: optional
+        httpPutResponseHopLimit: 2
+  - name: modify_metadata_to_required_safe
+    expect_match: false
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: ModifyInstanceMetadataOptions
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      requestParameters:
+        instanceId: i-0123456789abcdef0
+        httpTokens: required
+  - name: modify_hop_limit_only_safe
+    expect_match: false
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: ModifyInstanceMetadataOptions
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      requestParameters:
+        instanceId: i-0123456789abcdef0
+        httpPutResponseHopLimit: 2
+  - name: pre_denied_downgrade_ignored
+    expect_match: false
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: ModifyInstanceMetadataOptions
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      errorCode: Client.UnauthorizedOperation
+      requestParameters:
+        httpTokens: optional

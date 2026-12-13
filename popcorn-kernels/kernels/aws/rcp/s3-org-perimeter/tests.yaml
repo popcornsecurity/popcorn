@@ -1,0 +1,54 @@
+parameters:
+  org_id: o-demo123456
+cases:
+  - name: external_account_s3_access_matches
+    expect_match: true
+    event:
+      eventSource: s3.amazonaws.com
+      eventName: GetObject
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      userIdentity:
+        type: AssumedRole
+        accountId: "987654321098"
+        arn: arn:aws:sts::987654321098:assumed-role/VendorSync/job
+  - name: anonymous_public_s3_request_matches
+    expect_match: true
+    event:
+      eventSource: s3.amazonaws.com
+      eventName: GetObject
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      userIdentity:
+        type: Anonymous
+  - name: same_account_s3_request_safe
+    expect_match: false
+    event:
+      eventSource: s3.amazonaws.com
+      eventName: GetObject
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      userIdentity:
+        type: AssumedRole
+        accountId: "111122223333"
+  - name: aws_service_principal_exempt
+    expect_match: false
+    event:
+      eventSource: s3.amazonaws.com
+      eventName: PutObject
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      userIdentity:
+        type: AWSService
+        invokedBy: logging.s3.amazonaws.com
+  - name: pre_denied_external_s3_ignored
+    expect_match: false
+    event:
+      eventSource: s3.amazonaws.com
+      eventName: GetObject
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      errorCode: AccessDenied
+      userIdentity:
+        type: AssumedRole
+        accountId: "987654321098"

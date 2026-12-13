@@ -1,0 +1,47 @@
+cases:
+  - name: create_default_vpc_matches
+    expect_match: true
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: CreateDefaultVpc
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      userIdentity:
+        type: AssumedRole
+        arn: arn:aws:sts::111122223333:assumed-role/network-ci/job-42
+  - name: create_default_subnet_matches
+    expect_match: true
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: CreateDefaultSubnet
+      awsRegion: us-west-2
+      recipientAccountId: "111122223333"
+      userIdentity:
+        type: AssumedRole
+        arn: arn:aws:sts::111122223333:assumed-role/network-ci/job-43
+  - name: create_explicit_vpc_ignored
+    expect_match: false
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: CreateVpc
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      requestParameters:
+        cidrBlock: 10.20.0.0/16
+  - name: describe_vpcs_ignored
+    expect_match: false
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: DescribeVpcs
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      readOnly: true
+  - name: pre_denied_create_default_vpc_ignored
+    expect_match: false
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: CreateDefaultVpc
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      errorCode: Client.UnauthorizedOperation
+      errorMessage: You are not authorized to perform this operation.

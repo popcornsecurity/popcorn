@@ -1,0 +1,13 @@
+schema_version: 1
+id: stop-public-exposure
+title: Stop Public Data & Snapshot Exposure
+description: Prevents public S3 ACLs, freezes S3 Block Public Access, blocks public RDS instances and snapshot sharing, and prevents public EBS snapshot and AMI exposure.
+order: 2
+recommended_stage: sandbox
+kernels:
+  - aws/block-s3-public-access-block-disable
+  - aws/block-public-s3-acls
+  - aws/block-public-rds-instances
+  - aws/block-public-rds-snapshots
+  - aws/block-public-ebs-snapshots
+  - aws/block-public-ami-sharing

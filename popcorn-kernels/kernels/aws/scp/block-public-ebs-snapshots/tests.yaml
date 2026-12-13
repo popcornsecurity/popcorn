@@ -1,0 +1,49 @@
+cases:
+  - name: public_snapshot_group_all_matches
+    expect_match: true
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: ModifySnapshotAttribute
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      requestParameters:
+        snapshotId: snap-012345
+        createVolumePermission:
+          add:
+            items:
+              - group: all
+  - name: disable_ebs_encryption_by_default_matches
+    expect_match: true
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: DisableEbsEncryptionByDefault
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: private_account_snapshot_share_safe
+    expect_match: false
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: ModifySnapshotAttribute
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      requestParameters:
+        snapshotId: snap-012345
+        createVolumePermission:
+          add:
+            items:
+              - userId: "444455556666"
+  - name: enable_ebs_encryption_by_default_safe
+    expect_match: false
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: EnableEbsEncryptionByDefault
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: pre_denied_public_snapshot_ignored
+    expect_match: false
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: DisableEbsEncryptionByDefault
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      errorCode: Client.UnauthorizedOperation

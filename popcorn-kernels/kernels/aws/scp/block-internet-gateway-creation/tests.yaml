@@ -1,0 +1,37 @@
+cases:
+  - name: create_igw_matches
+    expect_match: true
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: CreateInternetGateway
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: attach_igw_matches
+    expect_match: true
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: AttachInternetGateway
+      awsRegion: us-west-2
+      recipientAccountId: "111122223333"
+  - name: create_transit_gateway_attachment_ignored
+    expect_match: false
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: CreateTransitGatewayVpcAttachment
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: describe_igw_ignored
+    expect_match: false
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: DescribeInternetGateways
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: pre_denied_create_igw_ignored
+    expect_match: false
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: CreateInternetGateway
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      errorCode: Client.UnauthorizedOperation

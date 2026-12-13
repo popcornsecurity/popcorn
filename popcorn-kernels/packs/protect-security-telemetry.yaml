@@ -1,0 +1,14 @@
+schema_version: 1
+id: protect-security-telemetry
+title: Protect Security Telemetry & Audit Logs
+description: Locks down CloudTrail, GuardDuty, Security Hub, AWS Config, IAM Access Analyzer, VPC Flow Logs, and security CloudWatch log groups against tampering.
+order: 4
+recommended_stage: sandbox
+kernels:
+  - aws/protect-cloudtrail
+  - aws/protect-guardduty
+  - aws/protect-securityhub
+  - aws/protect-aws-config
+  - aws/protect-access-analyzer
+  - aws/protect-cloudwatch-log-retention
+  - aws/block-vpc-flow-logs-deletion

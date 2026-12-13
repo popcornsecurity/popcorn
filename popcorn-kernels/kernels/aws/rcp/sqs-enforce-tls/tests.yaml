@@ -1,0 +1,8 @@
+cases:
+  - name: static_sqs_tls_manual_review_verification
+    expect_match: false
+    event:
+      eventSource: sqs.amazonaws.com
+      eventName: CreateQueue
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"

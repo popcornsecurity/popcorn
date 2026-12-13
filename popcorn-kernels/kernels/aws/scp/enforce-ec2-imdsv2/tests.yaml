@@ -1,0 +1,48 @@
+cases:
+  - name: run_instances_with_optional_tokens_matches
+    expect_match: true
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: RunInstances
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      requestParameters:
+        metadataOptions:
+          httpTokens: optional
+  - name: run_instances_missing_metadata_options_matches_partial
+    expect_match: true
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: RunInstances
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      requestParameters:
+        instanceType: m6i.large
+  - name: run_instances_with_required_tokens_safe
+    expect_match: false
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: RunInstances
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      requestParameters:
+        metadataOptions:
+          httpTokens: required
+  - name: start_instances_ignored
+    expect_match: false
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: StartInstances
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: pre_denied_run_instances_ignored
+    expect_match: false
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: RunInstances
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      errorCode: Client.UnauthorizedOperation
+      requestParameters:
+        metadataOptions:
+          httpTokens: optional

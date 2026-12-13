@@ -1,0 +1,55 @@
+cases:
+  - name: create_unencrypted_volume_matches
+    expect_match: true
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: CreateVolume
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      requestParameters:
+        size: 100
+        encrypted: false
+  - name: run_instances_unencrypted_mapping_matches
+    expect_match: true
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: RunInstances
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      requestParameters:
+        blockDeviceMapping:
+          items:
+            - ebs:
+                encrypted: false
+  - name: create_encrypted_volume_safe
+    expect_match: false
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: CreateVolume
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      requestParameters:
+        size: 100
+        encrypted: true
+  - name: run_instances_encrypted_mapping_safe
+    expect_match: false
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: RunInstances
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      requestParameters:
+        blockDeviceMapping:
+          items:
+            - ebs:
+                encrypted: true
+  - name: pre_denied_unencrypted_volume_ignored
+    expect_match: false
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: CreateVolume
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      errorCode: Client.UnauthorizedOperation
+      requestParameters:
+        encrypted: false

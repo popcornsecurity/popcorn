@@ -1,0 +1,50 @@
+cases:
+  - name: create_unencrypted_db_instance_matches
+    expect_match: true
+    event:
+      eventSource: rds.amazonaws.com
+      eventName: CreateDBInstance
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      requestParameters:
+        dBInstanceIdentifier: unenc-db
+        storageEncrypted: false
+  - name: create_db_cluster_missing_encryption_matches_partial
+    expect_match: true
+    event:
+      eventSource: rds.amazonaws.com
+      eventName: CreateDBCluster
+      awsRegion: us-west-2
+      recipientAccountId: "111122223333"
+      requestParameters:
+        dBClusterIdentifier: legacy-aurora
+  - name: create_encrypted_db_instance_safe
+    expect_match: false
+    event:
+      eventSource: rds.amazonaws.com
+      eventName: CreateDBInstance
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      requestParameters:
+        dBInstanceIdentifier: enc-db
+        storageEncrypted: true
+  - name: create_encrypted_db_cluster_safe
+    expect_match: false
+    event:
+      eventSource: rds.amazonaws.com
+      eventName: CreateDBCluster
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      requestParameters:
+        dBClusterIdentifier: enc-aurora
+        storageEncrypted: true
+  - name: pre_denied_unencrypted_db_ignored
+    expect_match: false
+    event:
+      eventSource: rds.amazonaws.com
+      eventName: CreateDBInstance
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      errorCode: AccessDenied
+      requestParameters:
+        storageEncrypted: false

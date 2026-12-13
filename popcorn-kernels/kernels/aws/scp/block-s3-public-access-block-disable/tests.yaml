@@ -1,0 +1,37 @@
+cases:
+  - name: delete_bucket_public_access_block_matches
+    expect_match: true
+    event:
+      eventSource: s3.amazonaws.com
+      eventName: DeleteBucketPublicAccessBlock
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: put_account_public_access_block_s3control_matches
+    expect_match: true
+    event:
+      eventSource: s3control.amazonaws.com
+      eventName: PutPublicAccessBlock
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: get_bucket_public_access_block_safe
+    expect_match: false
+    event:
+      eventSource: s3.amazonaws.com
+      eventName: GetBucketPublicAccessBlock
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: create_bucket_safe
+    expect_match: false
+    event:
+      eventSource: s3.amazonaws.com
+      eventName: CreateBucket
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: pre_denied_delete_public_access_block_ignored
+    expect_match: false
+    event:
+      eventSource: s3.amazonaws.com
+      eventName: DeletePublicAccessBlock
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      errorCode: AccessDenied

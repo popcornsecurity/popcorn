@@ -1,0 +1,37 @@
+cases:
+  - name: disable_image_bpa_us_east_matches
+    expect_match: true
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: DisableImageBlockPublicAccess
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: disable_image_bpa_us_west_matches
+    expect_match: true
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: DisableImageBlockPublicAccess
+      awsRegion: us-west-2
+      recipientAccountId: "444455556666"
+  - name: enable_image_bpa_safe
+    expect_match: false
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: EnableImageBlockPublicAccess
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: get_image_bpa_state_safe
+    expect_match: false
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: GetImageBlockPublicAccessState
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: pre_denied_disable_image_bpa_ignored
+    expect_match: false
+    event:
+      eventSource: ec2.amazonaws.com
+      eventName: DisableImageBlockPublicAccess
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      errorCode: Client.UnauthorizedOperation

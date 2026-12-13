@@ -1,0 +1,11 @@
+schema_version: 1
+id: day-1-quick-wins
+title: Day-1 Quick Wins (Recommended First PR)
+description: High-confidence, near-zero-breakage guardrails that lock down member-account root keys, org departures, CloudTrail tampering, and default VPC drift.
+order: 1
+recommended_stage: sandbox
+kernels:
+  - aws/block-leave-organization
+  - aws/block-root-access-keys
+  - aws/protect-cloudtrail
+  - aws/block-default-vpc-creation

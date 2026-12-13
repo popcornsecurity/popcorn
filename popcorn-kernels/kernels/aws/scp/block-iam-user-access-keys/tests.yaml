@@ -1,0 +1,37 @@
+cases:
+  - name: create_access_key_matches
+    expect_match: true
+    event:
+      eventSource: iam.amazonaws.com
+      eventName: CreateAccessKey
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: create_login_profile_matches
+    expect_match: true
+    event:
+      eventSource: iam.amazonaws.com
+      eventName: CreateLoginProfile
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: create_role_ignored
+    expect_match: false
+    event:
+      eventSource: iam.amazonaws.com
+      eventName: CreateRole
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: delete_access_key_ignored
+    expect_match: false
+    event:
+      eventSource: iam.amazonaws.com
+      eventName: DeleteAccessKey
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: pre_denied_create_access_key_ignored
+    expect_match: false
+    event:
+      eventSource: iam.amazonaws.com
+      eventName: CreateAccessKey
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      errorCode: AccessDenied

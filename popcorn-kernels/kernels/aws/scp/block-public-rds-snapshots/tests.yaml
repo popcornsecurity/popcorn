@@ -1,0 +1,37 @@
+cases:
+  - name: modify_db_snapshot_attribute_matches
+    expect_match: true
+    event:
+      eventSource: rds.amazonaws.com
+      eventName: ModifyDBSnapshotAttribute
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: modify_cluster_snapshot_attribute_matches
+    expect_match: true
+    event:
+      eventSource: rds.amazonaws.com
+      eventName: ModifyDBClusterSnapshotAttribute
+      awsRegion: us-west-2
+      recipientAccountId: "111122223333"
+  - name: create_db_snapshot_safe
+    expect_match: false
+    event:
+      eventSource: rds.amazonaws.com
+      eventName: CreateDBSnapshot
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: describe_db_snapshots_safe
+    expect_match: false
+    event:
+      eventSource: rds.amazonaws.com
+      eventName: DescribeDBSnapshots
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+  - name: pre_denied_modify_snapshot_attr_ignored
+    expect_match: false
+    event:
+      eventSource: rds.amazonaws.com
+      eventName: ModifyDBSnapshotAttribute
+      awsRegion: us-east-1
+      recipientAccountId: "111122223333"
+      errorCode: AccessDenied
