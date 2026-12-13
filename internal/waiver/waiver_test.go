@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yoavTaieb/popcorn/internal/waiver"
+	"github.com/popcornsecurity/popcorn/internal/waiver"
 )
 
 func TestWaiverLifecycleAndValidation(t *testing.T) {

@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/yoavTaieb/popcorn/internal/hub"
+	"github.com/popcornsecurity/popcorn/internal/hub"
 )
 
 func main() {

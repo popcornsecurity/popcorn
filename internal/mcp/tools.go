@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/yoavTaieb/popcorn/internal/app"
+	"github.com/popcornsecurity/popcorn/internal/app"
 )
 
 type fields = map[string]any

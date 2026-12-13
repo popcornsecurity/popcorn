@@ -13,7 +13,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/organizations"
 	orgtypes "github.com/aws/aws-sdk-go-v2/service/organizations/types"
 	"github.com/aws/aws-sdk-go-v2/service/sts"
-	"github.com/yoavTaieb/popcorn/internal/config"
+	"github.com/popcornsecurity/popcorn/internal/config"
 )
 
 type OrganizationsAPI interface {

@@ -14,15 +14,15 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yoavTaieb/popcorn/internal/app"
-	"github.com/yoavTaieb/popcorn/internal/kernel"
-	awsorg "github.com/yoavTaieb/popcorn/internal/org/aws"
-	"github.com/yoavTaieb/popcorn/internal/terraform"
-	"github.com/yoavTaieb/popcorn/internal/waiver"
-	popcornkernels "github.com/yoavTaieb/popcorn/popcorn-kernels"
+	"github.com/popcornsecurity/popcorn/internal/app"
+	"github.com/popcornsecurity/popcorn/internal/kernel"
+	awsorg "github.com/popcornsecurity/popcorn/internal/org/aws"
+	"github.com/popcornsecurity/popcorn/internal/terraform"
+	"github.com/popcornsecurity/popcorn/internal/waiver"
+	popcornkernels "github.com/popcornsecurity/popcorn/popcorn-kernels"
 )
 
-const ServerVersion = "0.2.2"
+const ServerVersion = "0.2.3"
 
 // Server serves the local Popcorn Model Context Protocol (MCP) over stdio (JSON-RPC 2.0).
 type Server struct {

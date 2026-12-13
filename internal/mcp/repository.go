@@ -12,7 +12,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/yoavTaieb/popcorn/internal/app"
+	"github.com/popcornsecurity/popcorn/internal/app"
 )
 
 // openRepo binds this stdio session to a checkout. Inspect filenames only.

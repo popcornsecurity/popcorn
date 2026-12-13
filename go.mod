@@ -1,4 +1,4 @@
-module github.com/yoavTaieb/popcorn
+module github.com/popcornsecurity/popcorn
 
 go 1.27.5
 

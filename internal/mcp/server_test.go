@@ -9,9 +9,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yoavTaieb/popcorn/internal/app"
-	"github.com/yoavTaieb/popcorn/internal/mcp"
-	"github.com/yoavTaieb/popcorn/skills"
+	"github.com/popcornsecurity/popcorn/internal/app"
+	"github.com/popcornsecurity/popcorn/internal/mcp"
+	"github.com/popcornsecurity/popcorn/skills"
 )
 
 func TestMCPServerGuidedWorkflowAndFraming(t *testing.T) {

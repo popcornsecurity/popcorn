@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/yoavTaieb/popcorn/internal/kernel"
+	"github.com/popcornsecurity/popcorn/internal/kernel"
 )
 
 type Verdict string

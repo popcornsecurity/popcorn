@@ -9,8 +9,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/yoavTaieb/popcorn/internal/kernel"
-	popcornkernels "github.com/yoavTaieb/popcorn/popcorn-kernels"
+	"github.com/popcornsecurity/popcorn/internal/kernel"
+	popcornkernels "github.com/popcornsecurity/popcorn/popcorn-kernels"
 	"gopkg.in/yaml.v3"
 )
 
@@ -62,7 +62,7 @@ func Generate(opts Options) (*BuildSummary, error) {
 	}
 	opts.BaseURL = baseURL
 	if opts.RepoURL == "" && opts.SourceDir == "" {
-		opts.RepoURL = "https://github.com/yoavTaieb/popcorn"
+		opts.RepoURL = "https://github.com/popcornsecurity/popcorn"
 	}
 	opts.RepoURL = strings.TrimRight(opts.RepoURL, "/")
 	if opts.RepoRef == "" {

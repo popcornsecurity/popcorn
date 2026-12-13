@@ -10,7 +10,7 @@ import (
 	awsconfig "github.com/aws/aws-sdk-go-v2/config"
 	"github.com/aws/aws-sdk-go-v2/service/organizations"
 	orgtypes "github.com/aws/aws-sdk-go-v2/service/organizations/types"
-	"github.com/yoavTaieb/popcorn/internal/config"
+	"github.com/popcornsecurity/popcorn/internal/config"
 )
 
 type PolicyReader interface {

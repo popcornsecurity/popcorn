@@ -12,9 +12,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yoavTaieb/popcorn/internal/config"
-	awsorg "github.com/yoavTaieb/popcorn/internal/org/aws"
-	"github.com/yoavTaieb/popcorn/internal/waiver"
+	"github.com/popcornsecurity/popcorn/internal/config"
+	awsorg "github.com/popcornsecurity/popcorn/internal/org/aws"
+	"github.com/popcornsecurity/popcorn/internal/waiver"
 )
 
 // State belongs only to this stdio connection. No credentials are cached here.

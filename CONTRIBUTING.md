@@ -1,6 +1,6 @@
 # Contributing to Popcorn
 
-For a security issue, [report it privately](SECURITY.md). For a bug or feature, [open an issue](https://github.com/yoavTaieb/popcorn/issues) with a small example, the version, and what you expected to happen. Use synthetic events and placeholder accounts. Leave credentials, real logs, plans, state and internal infrastructure details out of issues and commits.
+For a security issue, [report it privately](SECURITY.md). For a bug or feature, [open an issue](https://github.com/popcornsecurity/popcorn/issues) with a small example, the version, and what you expected to happen. Use synthetic events and placeholder accounts. Leave credentials, real logs, plans, state and internal infrastructure details out of issues and commits.
 
 ## Local checks
 

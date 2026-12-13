@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yoavTaieb/popcorn/internal/app"
-	"github.com/yoavTaieb/popcorn/internal/waiver"
+	"github.com/popcornsecurity/popcorn/internal/app"
+	"github.com/popcornsecurity/popcorn/internal/waiver"
 )
 
 func TestFiveStepGuidedRolloutStateMachine(t *testing.T) {

@@ -6,12 +6,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yoavTaieb/popcorn/internal/compiler"
-	"github.com/yoavTaieb/popcorn/internal/config"
-	"github.com/yoavTaieb/popcorn/internal/kernel"
-	"github.com/yoavTaieb/popcorn/internal/terraform"
-	"github.com/yoavTaieb/popcorn/internal/waiver"
-	popcornkernels "github.com/yoavTaieb/popcorn/popcorn-kernels"
+	"github.com/popcornsecurity/popcorn/internal/compiler"
+	"github.com/popcornsecurity/popcorn/internal/config"
+	"github.com/popcornsecurity/popcorn/internal/kernel"
+	"github.com/popcornsecurity/popcorn/internal/terraform"
+	"github.com/popcornsecurity/popcorn/internal/waiver"
+	popcornkernels "github.com/popcornsecurity/popcorn/popcorn-kernels"
 )
 
 func TestCompilerLockoutBinPackingAndTerraformCheck(t *testing.T) {

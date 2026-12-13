@@ -11,9 +11,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/yoavTaieb/popcorn/internal/config"
-	"github.com/yoavTaieb/popcorn/internal/kernel"
-	"github.com/yoavTaieb/popcorn/internal/waiver"
+	"github.com/popcornsecurity/popcorn/internal/config"
+	"github.com/popcornsecurity/popcorn/internal/kernel"
+	"github.com/popcornsecurity/popcorn/internal/waiver"
 )
 
 var reAlnumSid = regexp.MustCompile(`^[A-Za-z0-9]+$`)

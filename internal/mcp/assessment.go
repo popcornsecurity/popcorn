@@ -12,12 +12,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yoavTaieb/popcorn/internal/app"
-	"github.com/yoavTaieb/popcorn/internal/compiler"
-	"github.com/yoavTaieb/popcorn/internal/config"
-	"github.com/yoavTaieb/popcorn/internal/kernel"
-	"github.com/yoavTaieb/popcorn/internal/simulator"
-	"github.com/yoavTaieb/popcorn/internal/waiver"
+	"github.com/popcornsecurity/popcorn/internal/app"
+	"github.com/popcornsecurity/popcorn/internal/compiler"
+	"github.com/popcornsecurity/popcorn/internal/config"
+	"github.com/popcornsecurity/popcorn/internal/kernel"
+	"github.com/popcornsecurity/popcorn/internal/simulator"
+	"github.com/popcornsecurity/popcorn/internal/waiver"
 )
 
 type scanArgs struct {

@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yoavTaieb/popcorn/internal/wizard"
-	"github.com/yoavTaieb/popcorn/skills"
+	"github.com/popcornsecurity/popcorn/internal/wizard"
+	"github.com/popcornsecurity/popcorn/skills"
 )
 
 func TestWizardFullInteractiveRolloutAndLadderPromotion(t *testing.T) {

@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yoavTaieb/popcorn/internal/config"
-	"github.com/yoavTaieb/popcorn/internal/simulator"
+	"github.com/popcornsecurity/popcorn/internal/config"
+	"github.com/popcornsecurity/popcorn/internal/simulator"
 )
 
 // Disk history contains counts and timestamps only. Even the scope (which

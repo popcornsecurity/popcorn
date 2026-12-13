@@ -11,7 +11,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/organizations"
 	orgtypes "github.com/aws/aws-sdk-go-v2/service/organizations/types"
-	"github.com/yoavTaieb/popcorn/internal/app"
+	"github.com/popcornsecurity/popcorn/internal/app"
 )
 
 type policies struct {

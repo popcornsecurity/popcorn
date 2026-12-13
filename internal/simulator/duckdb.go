@@ -16,7 +16,7 @@ import (
 	"strings"
 
 	awsconfig "github.com/aws/aws-sdk-go-v2/config"
-	"github.com/yoavTaieb/popcorn/internal/kernel"
+	"github.com/popcornsecurity/popcorn/internal/kernel"
 )
 
 // DuckDBBackend executes single-pass CloudTrail SQL simulations against local files (JSON, JSONL, gzip, Parquet)

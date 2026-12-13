@@ -44,7 +44,7 @@ func TestFullEndToEndBinaries(t *testing.T) {
 
 	// 2. Verify CLI install-guide contract flags (--version, mcp --help, kernels list --help, kernels test)
 	wsHeadless := t.TempDir()
-	if out, err := runCLI(wsHeadless, "", "--version"); err != nil || !strings.Contains(out, "popcorn 0.2.2") {
+	if out, err := runCLI(wsHeadless, "", "--version"); err != nil || !strings.Contains(out, "popcorn 0.2.3") {
 		t.Fatalf("popcorn --version failed: err=%v out=%s", err, out)
 	}
 	if out, err := runCLI(wsHeadless, "", "mcp", "--help"); err != nil || !strings.Contains(out, "Usage: popcorn mcp") {

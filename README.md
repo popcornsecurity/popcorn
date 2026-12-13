@@ -1,15 +1,19 @@
+<p align="center">
+  <a href="https://github.com/popcornsecurity"><img src="https://raw.githubusercontent.com/popcornsecurity/.github/main/profile/popcorn.png" alt="Popcorn Security" width="104"></a>
+</p>
+
 # Popcorn
 
 **See which AWS requests a proposed guardrail would have blocked.** Popcorn checks historical CloudTrail activity and generates Terraform for review. Run it locally from the CLI, Claude Code or Codex. Your deployment pipeline decides when to apply the policies.
 
-[Setup guide](https://www.popcornsecurity.org/docs/#quickstart) · [Downloads](https://github.com/yoavTaieb/popcorn/releases/latest) · [Browse Kernels](https://www.popcornsecurity.org/kernels/) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Apache 2.0](LICENSE)
+[Setup guide](https://www.popcornsecurity.org/docs/#quickstart) · [Downloads](https://github.com/popcornsecurity/popcorn/releases/latest) · [Browse Kernels](https://www.popcornsecurity.org/kernels/) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Apache 2.0](LICENSE)
 
 ## Try it without AWS
 
 With Go 1.27.5 or later and a native C/C++ compiler, build the CLI and run two checks against synthetic events in a temporary workspace.
 
 ```sh
-git clone https://github.com/yoavTaieb/popcorn.git
+git clone https://github.com/popcornsecurity/popcorn.git
 cd popcorn
 go build -o popcorn ./cmd/popcorn
 cli="$PWD/popcorn"
@@ -30,7 +34,7 @@ A [Kernel](popcorn-kernels/) contains the policy, confidence rating, rollout not
 
 ## Install in Claude Code or Codex
 
-On an Apple silicon Mac, download the [plugin ZIP and SHA-256 file](https://github.com/yoavTaieb/popcorn/releases/latest) and verify the checksum before extracting. This build is ad hoc signed and has not been notarized. For an Intel Mac or Linux, [build a local package](#development-and-ci). Unzip it somewhere you trust and keep that folder in place. It includes the local engine, policy catalog, synthetic events, MCP server settings and assistant skills.
+On an Apple silicon Mac, download the [plugin ZIP and SHA-256 file](https://github.com/popcornsecurity/popcorn/releases/latest) and verify the checksum before extracting. This build is ad hoc signed and has not been notarized. For an Intel Mac or Linux, [build a local package](#development-and-ci). Unzip it somewhere you trust and keep that folder in place. It includes the local engine, policy catalog, synthetic events, MCP server settings and assistant skills.
 
 1. On macOS, open **Install in Claude Code.app** or **Install in Codex.app**. Confirm the local installation and choose **Copy first prompt**. The helper uses the installed client executable. See the [installation guide](packaging/INSTALL.md) for Linux and the local marketplace option.
 2. Start a fresh local conversation. If you already registered a standalone Popcorn server, disable the duplicate before starting.

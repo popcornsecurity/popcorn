@@ -13,7 +13,7 @@ import (
 	awsconfig "github.com/aws/aws-sdk-go-v2/config"
 	"github.com/aws/aws-sdk-go-v2/service/athena"
 	athenatypes "github.com/aws/aws-sdk-go-v2/service/athena/types"
-	"github.com/yoavTaieb/popcorn/internal/kernel"
+	"github.com/popcornsecurity/popcorn/internal/kernel"
 )
 
 var reSQLIdent = regexp.MustCompile(`^[A-Za-z0-9_]+$`)

@@ -6,10 +6,10 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/yoavTaieb/popcorn/internal/app"
-	"github.com/yoavTaieb/popcorn/internal/config"
-	awsorg "github.com/yoavTaieb/popcorn/internal/org/aws"
-	"github.com/yoavTaieb/popcorn/internal/simulator"
+	"github.com/popcornsecurity/popcorn/internal/app"
+	"github.com/popcornsecurity/popcorn/internal/config"
+	awsorg "github.com/popcornsecurity/popcorn/internal/org/aws"
+	"github.com/popcornsecurity/popcorn/internal/simulator"
 )
 
 func logsSchema() fields {

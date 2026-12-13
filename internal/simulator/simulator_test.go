@@ -10,9 +10,9 @@ import (
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/athena"
 	athenatypes "github.com/aws/aws-sdk-go-v2/service/athena/types"
-	"github.com/yoavTaieb/popcorn/internal/kernel"
-	"github.com/yoavTaieb/popcorn/internal/simulator"
-	popcornkernels "github.com/yoavTaieb/popcorn/popcorn-kernels"
+	"github.com/popcornsecurity/popcorn/internal/kernel"
+	"github.com/popcornsecurity/popcorn/internal/simulator"
+	popcornkernels "github.com/popcornsecurity/popcorn/popcorn-kernels"
 )
 
 func TestSyntheticDemoSinglePassAndWaiverFiltering(t *testing.T) {

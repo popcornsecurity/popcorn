@@ -2,7 +2,7 @@
 
 ## Report a vulnerability
 
-Use [GitHub private vulnerability reporting](https://github.com/yoavTaieb/popcorn/security/advisories/new). Please keep vulnerability details out of public issues, pull requests and discussions.
+Use [GitHub private vulnerability reporting](https://github.com/popcornsecurity/popcorn/security/advisories/new). Please keep vulnerability details out of public issues, pull requests and discussions.
 
 Include the Popcorn version or commit, operating system, affected component, expected and observed behavior, and a minimal example using synthetic data. Remove credentials, real account and organization IDs, logs, profile names, internal paths, Terraform state and customer details.
 

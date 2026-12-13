@@ -13,14 +13,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yoavTaieb/popcorn/internal/app"
-	"github.com/yoavTaieb/popcorn/internal/kernel"
-	"github.com/yoavTaieb/popcorn/internal/mcp"
-	awsorg "github.com/yoavTaieb/popcorn/internal/org/aws"
-	"github.com/yoavTaieb/popcorn/internal/waiver"
-	"github.com/yoavTaieb/popcorn/internal/wizard"
-	popcornkernels "github.com/yoavTaieb/popcorn/popcorn-kernels"
-	"github.com/yoavTaieb/popcorn/skills"
+	"github.com/popcornsecurity/popcorn/internal/app"
+	"github.com/popcornsecurity/popcorn/internal/kernel"
+	"github.com/popcornsecurity/popcorn/internal/mcp"
+	awsorg "github.com/popcornsecurity/popcorn/internal/org/aws"
+	"github.com/popcornsecurity/popcorn/internal/waiver"
+	"github.com/popcornsecurity/popcorn/internal/wizard"
+	popcornkernels "github.com/popcornsecurity/popcorn/popcorn-kernels"
+	"github.com/popcornsecurity/popcorn/skills"
 )
 
 const Version = mcp.ServerVersion

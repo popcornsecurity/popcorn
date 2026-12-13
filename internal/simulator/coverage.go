@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yoavTaieb/popcorn/internal/kernel"
+	"github.com/popcornsecurity/popcorn/internal/kernel"
 )
 
 // CoverageEvidence comes from the log delivery system, never from a span of

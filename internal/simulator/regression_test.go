@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yoavTaieb/popcorn/internal/kernel"
-	popcornkernels "github.com/yoavTaieb/popcorn/popcorn-kernels"
+	"github.com/popcornsecurity/popcorn/internal/kernel"
+	popcornkernels "github.com/popcornsecurity/popcorn/popcorn-kernels"
 )
 
 func TestTimeScopeAndPrincipalExemptions(t *testing.T) {

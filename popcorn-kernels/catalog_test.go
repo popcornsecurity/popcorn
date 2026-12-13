@@ -3,10 +3,10 @@ package popcornkernels_test
 import (
 	"testing"
 
-	"github.com/yoavTaieb/popcorn/internal/compiler"
-	"github.com/yoavTaieb/popcorn/internal/config"
-	"github.com/yoavTaieb/popcorn/internal/kernel"
-	popcornkernels "github.com/yoavTaieb/popcorn/popcorn-kernels"
+	"github.com/popcornsecurity/popcorn/internal/compiler"
+	"github.com/popcornsecurity/popcorn/internal/config"
+	"github.com/popcornsecurity/popcorn/internal/kernel"
+	popcornkernels "github.com/popcornsecurity/popcorn/popcorn-kernels"
 )
 
 func TestFullCatalogFixturesAndTop25BinPacking(t *testing.T) {

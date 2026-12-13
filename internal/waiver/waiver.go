@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yoavTaieb/popcorn/internal/simulator"
+	"github.com/popcornsecurity/popcorn/internal/simulator"
 	"gopkg.in/yaml.v3"
 )
 

@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yoavTaieb/popcorn/internal/config"
-	"github.com/yoavTaieb/popcorn/skills"
+	"github.com/popcornsecurity/popcorn/internal/config"
+	"github.com/popcornsecurity/popcorn/skills"
 )
 
 func call(t *testing.T, s *Server, tool string, params fields, fail bool) fields {

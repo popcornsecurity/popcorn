@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yoavTaieb/popcorn/internal/config"
+	"github.com/popcornsecurity/popcorn/internal/config"
 )
 
 func scheduleSchema() fields {

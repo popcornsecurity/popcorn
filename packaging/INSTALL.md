@@ -16,4 +16,4 @@ The plugin includes the engine, rules, two skills and a local MCP server. Instal
 
 To remove, disable any scheduled job first. Then uninstall Popcorn and remove the popcorn-local marketplace in your client. If you chose to save aggregate history, delete the Popcorn history folder separately.
 
-[Source and Kernels](https://github.com/yoavTaieb/popcorn) · [Releases and checksums](https://github.com/yoavTaieb/popcorn/releases) · [Setup guide](https://www.popcornsecurity.org/docs/)
+[Source and Kernels](https://github.com/popcornsecurity/popcorn) · [Releases and checksums](https://github.com/popcornsecurity/popcorn/releases) · [Setup guide](https://www.popcornsecurity.org/docs/)

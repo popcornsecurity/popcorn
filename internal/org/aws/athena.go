@@ -10,7 +10,7 @@ import (
 	awsconfig "github.com/aws/aws-sdk-go-v2/config"
 	"github.com/aws/aws-sdk-go-v2/service/athena"
 	types "github.com/aws/aws-sdk-go-v2/service/athena/types"
-	"github.com/yoavTaieb/popcorn/internal/config"
+	"github.com/popcornsecurity/popcorn/internal/config"
 )
 
 var sqlName = regexp.MustCompile(`^[a-zA-Z_][a-zA-Z_0-9]*$`)
